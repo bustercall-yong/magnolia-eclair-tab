@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Magnolia Eclair · 리드/리듬 타브 악보 &amp; 웹 플레이어</title>
-  <meta name="description" content="길티기어 Xrd OST - Magnolia Eclair 기타 커버 AI 리드·리듬 분리 타브 악보 다운로드 및 웹 타브 플레이어 (GP8, GP5, PDF, MusicXML, MIDI, ASCII TXT, MP3 스템)">
+  <title>Magnolia Eclair · 유튜브 실시간 타브 &amp; 악보 다운로드</title>
+  <meta name="description" content="길티기어 Xrd OST - Magnolia Eclair 기타 커버 유튜브 영상 실시간 연동 6선 타브 + 22프렛 지판 뷰어 및 AI 리드·리듬 악보 다운로드 (GP8, GP5, PDF, MusicXML, MIDI, TXT, MP3)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Magnolia Eclair · 리드/리듬 타브 악보 &amp; 웹 플레이어">
-  <meta property="og:description" content="길티기어 Xrd OST - Magnolia Eclair v2 정밀 수정본 (214 BPM · Lead 995노트 / Rhythm 1530노트) · GP8 / GP5 / PDF / MusicXML / MIDI / TXT / 웹 플레이어">
+  <meta property="og:title" content="Magnolia Eclair · 유튜브 실시간 타브 &amp; 악보 다운로드">
+  <meta property="og:description" content="유튜브 영상 보면서 실시간 타브·지판 따라가기 (Lead/Rhythm/동시 보기) + v2 악보 전체 다운로드 (214 BPM · Lead 995 / Rhythm 1530)">
   <meta name="theme-color" content="#0f1115">
   <style>
     :root {
@@ -33,7 +33,7 @@
       line-height: 1.5;
     }
     .wrap {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
     .hero {
@@ -85,7 +85,7 @@
     .chip strong.rhythm { color: var(--rhythm); }
     .hero-actions {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 10px;
     }
     .btn-primary, .btn-secondary {
@@ -210,33 +210,62 @@
     .btn:hover { border-color: var(--accent); background: #242936; }
     .btn.ghost { background: transparent; color: #cbd5e1; }
 
-    /* Interactive Web Tab Player */
-    #web-player {
-      padding: 18px 18px 18px;
-      scroll-margin-top: 16px;
+    /* Dual-Tab Interactive Studio */
+    #studio-player {
+      padding: 18px;
+      scroll-margin-top: 14px;
     }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      color: #fdba74;
-      font-size: 12px;
-      font-weight: 600;
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 5px;
+      background: #12151c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
-    .status-pill.ready {
-      background: rgba(45, 212, 191, 0.14);
-      border-color: rgba(45, 212, 191, 0.38);
-      color: #99f6e4;
+    .stab {
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
-    .status-pill.error {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+    .stab:hover { color: #f3f4f6; }
+    .stab.active {
+      background: var(--card-2);
+      border-color: rgba(249, 115, 22, 0.55);
+      color: #ffedd5;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
+
+    /* YouTube Live Sync Panel */
+    .yt-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      margin: 0 auto 12px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #303746;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .yt-box iframe, .yt-box #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .player-controls {
       display: flex;
       flex-direction: column;
@@ -270,12 +299,12 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #141820;
       color: #e5e7eb;
-      font-size: 12.5px;
+      font-size: 12.2px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -294,14 +323,14 @@
       border-color: var(--accent);
       color: #111;
       font-weight: 800;
-      min-width: 88px;
+      min-width: 84px;
     }
     .pbtn.play:hover:not(:disabled) {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
     }
     .pbtn.active {
-      background: rgba(249, 115, 22, 0.2);
+      background: rgba(249, 115, 22, 0.22);
       border-color: var(--accent);
       color: #ffedd5;
     }
@@ -309,6 +338,17 @@
       background: rgba(45, 212, 191, 0.2);
       border-color: var(--rhythm);
       color: #ccfbf1;
+    }
+    .live-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: #12161e;
+      border: 1px solid #2e3545;
+      border-radius: 8px;
+      padding: 5px 10px;
+      white-space: nowrap;
     }
     .time-readout {
       font-variant-numeric: tabular-nums;
@@ -318,21 +358,102 @@
       min-width: 96px;
       text-align: center;
     }
-    .bpm-readout {
+    .bpm-readout, .sync-val {
       font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--muted);
       padding: 0 4px;
+      min-width: 44px;
+      text-align: center;
+    }
+    .ab-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: #99f6e4;
+      padding: 0 4px;
+    }
+    .canvas-shell {
+      position: relative;
+      background: #121620;
+      border: 1px solid #2d3444;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    #yt-tab-canvas {
+      display: block;
+      width: 100%;
+      height: 224px;
+      cursor: pointer;
+    }
+    .neck-shell {
+      background: #11151d;
+      border: 1px solid #2a303d;
+      border-radius: 12px;
+      padding: 8px 10px 6px;
+    }
+    .neck-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    #yt-neck-canvas {
+      display: block;
+      width: 100%;
+      height: 124px;
     }
     .player-tip {
       font-size: 12px;
       color: var(--muted);
-      margin: 0 0 10px;
+      margin: 0 0 9px;
       word-break: keep-all;
+    }
+
+    /* alphaTab Panel */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fdba74;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill.ready {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+    }
+    .status-pill.error {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
     .at-viewport {
       position: relative;
-      height: 580px;
+      height: 540px;
       overflow-y: auto;
       overflow-x: hidden;
       background: #fcfcfd;
@@ -341,24 +462,12 @@
       border: 1px solid #374151;
       box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
     }
-    #alphaTab {
-      min-height: 100%;
-    }
-    /* alphaTab playback cursor & selection styling */
-    .at-cursor-bar {
-      background: rgba(249, 115, 22, 0.14);
-    }
-    .at-cursor-beat {
-      background: rgba(249, 115, 22, 0.85);
-      width: 3px;
-    }
-    .at-selection div {
-      background: rgba(45, 212, 191, 0.22);
-    }
-    .at-highlight * {
-      fill: #ea580c;
-      stroke: #ea580c;
-    }
+    #alphaTab { min-height: 100%; }
+    .at-cursor-bar { background: rgba(249, 115, 22, 0.14); }
+    .at-cursor-beat { background: rgba(249, 115, 22, 0.85); width: 3px; }
+    .at-selection div { background: rgba(45, 212, 191, 0.22); }
+    .at-highlight * { fill: #ea580c; stroke: #ea580c; }
+
     .stem-compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -381,10 +490,8 @@
     }
     .stem-card .stem-label.lead { color: var(--lead); }
     .stem-card .stem-label.rhythm { color: var(--rhythm); }
-    .stem-card audio {
-      width: 100%;
-      height: 34px;
-    }
+    .stem-card audio { width: 100%; height: 34px; }
+
     footer {
       margin-top: 20px;
       text-align: center;
@@ -394,16 +501,20 @@
     }
     footer a { color: #fdba74; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    @media (max-width: 640px) {
+
+    @media (max-width: 680px) {
       body { padding: 14px 12px 40px; }
       .hero { padding: 18px 16px; }
       h1 { font-size: 20px; }
       .hero-actions { grid-template-columns: 1fr; }
+      .studio-tabs { grid-template-columns: 1fr; }
       .item { flex-direction: column; align-items: stretch; gap: 10px; }
       .actions { justify-content: flex-end; }
       .btn { flex: 1; }
       .ctrl-sep { display: none; }
-      .at-viewport { height: 480px; }
+      #yt-tab-canvas { height: 196px; }
+      #yt-neck-canvas { height: 110px; }
+      .at-viewport { height: 460px; }
       .stem-compare { grid-template-columns: 1fr; }
     }
   </style>
@@ -412,7 +523,7 @@
   <main class="wrap">
     <div class="hero">
       <div class="eyebrow">GUILTY GEAR Xrd OST · AI LEAD / RHYTHM TAB · v2 정밀 수정본</div>
-      <h1>Magnolia Eclair 타브 악보 다운로드</h1>
+      <h1>Magnolia Eclair 타브 악보 &amp; 실시간 영상 스튜디오</h1>
       <p class="subtitle">길티기어 Xrd OST - Magnolia Eclair (guitar cover) · 오디오 우선(FCPE+PESTO+CQT) &amp; 넥 핸드 트래킹 v2</p>
       <div class="stats">
         <span class="chip">튜닝: Standard E (22프렛)</span>
@@ -425,11 +536,11 @@
         <a class="btn-primary" href="files/Magnolia_Eclair_All_Tabs.zip" download="Magnolia_Eclair_All_Tabs.zip">
           전체 악보 한 번에 받기 (ZIP) <small>· 651.5 KB</small>
         </a>
-        <a class="btn-secondary" href="#web-player">
-          🎸 웹에서 타브 바로 보며 재생하기 ↓
+        <a class="btn-secondary" href="#studio-player">
+          🎬 유튜브 영상 + 실시간 타브 보기 ↓
         </a>
       </div>
-      <p class="note">GP8 · GP5 · PDF · MusicXML · MIDI · ASCII TXT · CSV (13개 파일) / 오디오 스템·웹 플레이어는 아래</p>
+      <p class="note">GP8 · GP5 · PDF · MusicXML · MIDI · ASCII TXT · CSV (13개 파일) / 유튜브 실시간 타브·지판 뷰어는 아래</p>
     </div>
 
     <section>
@@ -598,65 +709,155 @@
       </div>
     </section>
 
-    <section id="web-player">
+    <section id="studio-player">
       <h2>
-        웹 타브 플레이어 (설치 없이 바로 재생)
-        <span id="at-status" class="status-pill">악보 로딩 중…</span>
+        인터랙티브 타브 스튜디오
+        <span id="studio-subtitle">유튜브 원곡 영상과 60fps 실시간 동기화</span>
       </h2>
 
-      <div class="player-controls">
-        <div class="ctrl-row">
-          <div class="ctrl-group">
-            <button id="btn-play" class="pbtn play" type="button" disabled>▶ 재생</button>
-            <button id="btn-stop" class="pbtn" type="button">⏹ 정지</button>
-            <span id="at-time" class="time-readout">00:00 / 00:00</span>
+      <div class="studio-tabs" role="tablist">
+        <button class="stab active" type="button" data-studio-tab="yt" role="tab" aria-selected="true">
+          🎬 유튜브 영상 실시간 연동 타브
+        </button>
+        <button class="stab" type="button" data-studio-tab="at" role="tab" aria-selected="false">
+          🎼 악보 신스 플레이어 (alphaTab)
+        </button>
+      </div>
+
+      <!-- TAB 1: YouTube Live Sync Tab + 22-Fret Neck -->
+      <div id="panel-yt">
+        <div class="yt-box">
+          <div id="yt-player"></div>
+        </div>
+
+        <div class="player-controls">
+          <div class="ctrl-row">
+            <div class="ctrl-group">
+              <button id="yt-play" class="pbtn play" type="button">▶ 재생</button>
+              <button id="yt-restart" class="pbtn" type="button">⏮ 처음</button>
+              <span id="yt-info" class="live-badge">데이터 로딩 중…</span>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group" role="group" aria-label="영상 배속">
+              <button class="pbtn" type="button" data-yt-speed="0.5">0.5x</button>
+              <button class="pbtn" type="button" data-yt-speed="0.75">0.75x</button>
+              <button class="pbtn active" type="button" data-yt-speed="1">1.0x</button>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group">
+              <button id="yt-set-a" class="pbtn teal" type="button">A 설정</button>
+              <button id="yt-set-b" class="pbtn teal" type="button">B 설정</button>
+              <button id="yt-loop" class="pbtn teal" type="button">🔁 반복</button>
+              <button id="yt-clear-ab" class="pbtn" type="button">해제</button>
+              <span id="yt-ab-label" class="ab-label"></span>
+            </div>
           </div>
-          <span class="ctrl-sep"></span>
-          <div class="ctrl-group" role="group" aria-label="재생 속도">
-            <button class="pbtn" type="button" data-speed="0.5">0.5x</button>
-            <button class="pbtn" type="button" data-speed="0.75">0.75x</button>
-            <button class="pbtn active" type="button" data-speed="1">1.0x</button>
-            <button class="pbtn" type="button" data-speed="1.25">1.25x</button>
-            <span id="at-bpm" class="bpm-readout">214 BPM</span>
-          </div>
-          <span class="ctrl-sep"></span>
-          <div class="ctrl-group">
-            <button id="btn-loop" class="pbtn teal" type="button">🔁 반복</button>
-            <button id="btn-clear-range" class="pbtn" type="button">구간 해제</button>
-            <button id="btn-metro" class="pbtn teal" type="button">메트로놈</button>
-            <button id="btn-countin" class="pbtn teal" type="button">카운트인</button>
+
+          <div class="ctrl-row">
+            <div class="ctrl-group" role="group" aria-label="기타 파트">
+              <button class="pbtn active" type="button" data-yt-part="lead">리드 기타 (Lead)</button>
+              <button class="pbtn" type="button" data-yt-part="rhythm">리듬 기타 (Rhythm)</button>
+              <button class="pbtn" type="button" data-yt-part="both">리드 + 리듬 동시</button>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group" role="group" aria-label="타브 표시 방식">
+              <button class="pbtn active" type="button" data-yt-mode="scroll">연속 스크롤</button>
+              <button class="pbtn" type="button" data-yt-mode="page">페이지 보기</button>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group">
+              <button id="yt-prev-page" class="pbtn" type="button">◀ 이전 마디</button>
+              <button id="yt-next-page" class="pbtn" type="button">다음 마디 ▶</button>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group">
+              <button id="yt-sync-minus" class="pbtn" type="button" title="타브를 50ms 당김">싱크 -50ms</button>
+              <span id="yt-sync-val" class="sync-val">0ms</span>
+              <button id="yt-sync-plus" class="pbtn" type="button" title="타브를 50ms 늦춤">+50ms</button>
+            </div>
           </div>
         </div>
 
-        <div class="ctrl-row">
-          <div class="ctrl-group" role="group" aria-label="파트 전환">
-            <button class="pbtn active" type="button" data-part="lead">리드 기타 (Lead)</button>
-            <button class="pbtn" type="button" data-part="rhythm">리듬 기타 (Rhythm)</button>
-            <button class="pbtn" type="button" data-part="both">리드 + 리듬</button>
-            <button class="pbtn" type="button" data-part="all">전체 합주 (5트랙)</button>
+        <p class="player-tip">💡 타브의 아무 위치나 클릭하면 유튜브 영상이 그 마디로 즉시 점프합니다 · ↗ 벤딩 · ~ 비브라토 · PM 팜뮤트 · H/P 해머·풀오프</p>
+
+        <div class="canvas-shell">
+          <canvas id="yt-tab-canvas"></canvas>
+        </div>
+
+        <div class="neck-shell">
+          <div class="neck-head">
+            <span>실시간 22프렛 지판 포지션 (Standard E · e B G D A E)</span>
+            <div class="legend">
+              <span><i style="background:#f97316"></i>Lead 연주 중</span>
+              <span><i style="background:#14b8a6"></i>Rhythm 연주 중</span>
+              <span><i style="background:rgba(255,255,255,0.28);border:1px solid #9ca3af"></i>다음 음 예고</span>
+            </div>
           </div>
-          <span class="ctrl-sep"></span>
-          <div class="ctrl-group">
-            <button id="btn-solo" class="pbtn teal" type="button">전체 반주와 같이 듣기</button>
-            <button id="btn-view" class="pbtn" type="button">타브 + 오선보</button>
-          </div>
+          <canvas id="yt-neck-canvas"></canvas>
         </div>
       </div>
 
-      <p class="player-tip">💡 마디 클릭: 해당 위치부터 재생 · 드래그: 구간 반복 선택 · Space: 재생/일시정지 (휴대폰·PC 별도 앱 설치 불필요)</p>
-
-      <div id="at-viewport" class="at-viewport">
-        <div id="alphaTab"></div>
-      </div>
-
-      <div class="stem-compare">
-        <div class="stem-card">
-          <div class="stem-label lead">원곡 분리 스템 · Lead Guitar (실제 연주)</div>
-          <audio controls preload="none" src="files/Magnolia_Eclair_Lead_Stem.mp3"></audio>
+      <!-- TAB 2: alphaTab 1.9.0 Synth Player (Lazy-initialized) -->
+      <div id="panel-at" style="display:none">
+        <div class="ctrl-row" style="margin-bottom:8px;justify-content:space-between">
+          <span style="font-size:13px;color:#d1d5db;font-weight:600">Guitar Pro GP8 악보 · 내장 신스(Sonivox SF2) 재생</span>
+          <span id="at-status" class="status-pill">탭을 열면 로딩됩니다…</span>
         </div>
-        <div class="stem-card">
-          <div class="stem-label rhythm">원곡 분리 스템 · Rhythm Guitar (실제 연주)</div>
-          <audio controls preload="none" src="files/Magnolia_Eclair_Rhythm_Stem.mp3"></audio>
+
+        <div class="player-controls">
+          <div class="ctrl-row">
+            <div class="ctrl-group">
+              <button id="btn-play" class="pbtn play" type="button" disabled>▶ 재생</button>
+              <button id="btn-stop" class="pbtn" type="button">⏹ 정지</button>
+              <span id="at-time" class="time-readout">00:00 / 00:00</span>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group" role="group" aria-label="재생 속도">
+              <button class="pbtn" type="button" data-speed="0.5">0.5x</button>
+              <button class="pbtn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pbtn active" type="button" data-speed="1">1.0x</button>
+              <button class="pbtn" type="button" data-speed="1.25">1.25x</button>
+              <span id="at-bpm" class="bpm-readout">214 BPM</span>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group">
+              <button id="btn-loop" class="pbtn teal" type="button">🔁 반복</button>
+              <button id="btn-clear-range" class="pbtn" type="button">구간 해제</button>
+              <button id="btn-metro" class="pbtn teal" type="button">메트로놈</button>
+              <button id="btn-countin" class="pbtn teal" type="button">카운트인</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-group" role="group" aria-label="파트 전환">
+              <button class="pbtn active" type="button" data-part="lead">리드 기타 (Lead)</button>
+              <button class="pbtn" type="button" data-part="rhythm">리듬 기타 (Rhythm)</button>
+              <button class="pbtn" type="button" data-part="both">리드 + 리듬</button>
+              <button class="pbtn" type="button" data-part="all">전체 합주 (5트랙)</button>
+            </div>
+            <span class="ctrl-sep"></span>
+            <div class="ctrl-group">
+              <button id="btn-solo" class="pbtn teal" type="button">전체 반주와 같이 듣기</button>
+              <button id="btn-view" class="pbtn" type="button">타브 + 오선보</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="player-tip">💡 마디 클릭: 해당 위치부터 재생 · 드래그: 구간 반복 선택 · Space: 재생/일시정지</p>
+
+        <div id="at-viewport" class="at-viewport">
+          <div id="alphaTab"></div>
+        </div>
+
+        <div class="stem-compare">
+          <div class="stem-card">
+            <div class="stem-label lead">원곡 분리 스템 · Lead Guitar (실제 연주)</div>
+            <audio controls preload="none" src="files/Magnolia_Eclair_Lead_Stem.mp3"></audio>
+          </div>
+          <div class="stem-card">
+            <div class="stem-label rhythm">원곡 분리 스템 · Rhythm Guitar (실제 연주)</div>
+            <audio controls preload="none" src="files/Magnolia_Eclair_Rhythm_Stem.mp3"></audio>
+          </div>
         </div>
       </div>
     </section>
@@ -664,240 +865,1090 @@
     <footer>
       원본 영상: <a href="https://www.youtube.com/watch?v=Dw9eCVRa1oI" target="_blank" rel="noopener">YouTube - 길티기어 Xrd OST - Magnolia Eclair (guitar cover)</a><br>
       ※ v2 개선 사항: 214 BPM 정박 그리드 · FCPE+PESTO 피치 앙상블(94.3%) · 22프렛/카메라 운지 보정 · 가짜 겹침 노트 140→1 · 리듬 파워코드/팜뮤트 복원.<br>
-      세부 뉘앙스(고스트 노트·미세 피킹)는 GP8 파일에서 직접 들으며 취향에 맞게 다듬어 사용하세요. · 웹 플레이어: alphaTab 1.9.0 + Bravura + Sonivox SoundFont
+      세부 뉘앙스(고스트 노트·미세 피킹)는 GP8 파일에서 직접 들으며 취향에 맞게 다듬어 사용하세요.
     </footer>
   </main>
 
-  <script src="player/alphaTab.min.js"></script>
   <script>
     (function () {
-      const BASE_BPM = 214;
-      const statusEl = document.getElementById('at-status');
-      const playBtn = document.getElementById('btn-play');
-      const stopBtn = document.getElementById('btn-stop');
-      const timeEl = document.getElementById('at-time');
-      const bpmEl = document.getElementById('at-bpm');
-      const loopBtn = document.getElementById('btn-loop');
-      const clearRangeBtn = document.getElementById('btn-clear-range');
-      const metroBtn = document.getElementById('btn-metro');
-      const countinBtn = document.getElementById('btn-countin');
-      const soloBtn = document.getElementById('btn-solo');
-      const viewBtn = document.getElementById('btn-view');
-      const viewportEl = document.getElementById('at-viewport');
-      const targetEl = document.getElementById('alphaTab');
-      const speedBtns = Array.from(document.querySelectorAll('[data-speed]'));
-      const partBtns = Array.from(document.querySelectorAll('[data-part]'));
+      const STRING_NAMES = ['e', 'B', 'G', 'D', 'A', 'E'];
+      const BEND_LABELS = ['0', '¼', '½', '¾', 'full', '1¼', '1½', '1¾', '2'];
 
-      let activeMode = 'lead';
-      let soloOnly = false;
-      let tabOnly = false;
-      let isPlaying = false;
-      let playerReady = false;
-      let soundFontLoaded = false;
-      let lastSecondShown = -1;
-      let loadedTracks = [];
+      // Shared studio tab switching
+      const tabBtns = Array.from(document.querySelectorAll('[data-studio-tab]'));
+      const panelYt = document.getElementById('panel-yt');
+      const panelAt = document.getElementById('panel-at');
+      const studioSubtitle = document.getElementById('studio-subtitle');
+      let activeStudioTab = 'yt';
+      let alphaTabApi = null;
+      let alphaTabInited = false;
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytState = -1;
 
-      function setStatus(text, kind) {
-        statusEl.textContent = text;
-        statusEl.className = 'status-pill' + (kind ? ' ' + kind : '');
-      }
-
-      function fmtTime(ms) {
-        const totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
-        const m = Math.floor(totalSec / 60);
-        const s = totalSec % 60;
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      }
-
-      function resolveTracks(mode) {
-        if (!loadedTracks.length) return [];
-        const leadTrack = loadedTracks.find(t => /lead/i.test(t.name)) || loadedTracks[0];
-        const rhythmTrack = loadedTracks.find(t => /rhythm/i.test(t.name)) || loadedTracks[1] || loadedTracks[0];
-        if (mode === 'lead') return [leadTrack];
-        if (mode === 'rhythm') return [rhythmTrack];
-        if (mode === 'both') return leadTrack === rhythmTrack ? [leadTrack] : [leadTrack, rhythmTrack];
-        return loadedTracks.slice();
-      }
-
-      function applyAudioMix() {
-        if (!loadedTracks.length) return;
-        const selected = resolveTracks(activeMode);
-        try {
-          api.changeTrackSolo(loadedTracks, false);
-          if (soloOnly && activeMode !== 'all') {
-            api.changeTrackSolo(selected, true);
-          }
-        } catch (err) {
-          console.warn('Solo mix update failed:', err);
-        }
-        soloBtn.classList.toggle('active', soloOnly);
-        soloBtn.textContent = soloOnly ? '선택 파트만 듣기' : '전체 반주와 같이 듣기';
-      }
-
-      function updateReadyState() {
-        if (playerReady && soundFontLoaded) {
-          playBtn.disabled = false;
-          setStatus('준비 완료 · 재생 가능', 'ready');
-        }
-      }
-
-      if (typeof alphaTab === 'undefined') {
-        setStatus('플레이어 스크립트 로드 실패', 'error');
-        return;
-      }
-
-      const scoreUrl = new URL('files/Magnolia_Eclair_Full.gp', window.location.href).href;
-      const sfUrl = new URL('player/soundfont/sonivox.sf2', window.location.href).href;
-      const fontDir = new URL('player/font/', window.location.href).href;
-      const scriptUrl = new URL('player/alphaTab.min.js', window.location.href).href;
-
-      const api = new alphaTab.AlphaTabApi(targetEl, {
-        core: {
-          file: scoreUrl,
-          fontDirectory: fontDir,
-          scriptFile: scriptUrl,
-          tracks: [0],
-          useWorkers: true
-        },
-        display: {
-          scale: window.innerWidth < 560 ? 0.8 : 0.95,
-          stretchForce: 0.95,
-          staveProfile: alphaTab.StaveProfile.ScoreTab
-        },
-        player: {
-          playerMode: alphaTab.PlayerMode.EnabledSynthesizer,
-          soundFont: sfUrl,
-          scrollElement: viewportEl,
-          scrollMode: alphaTab.ScrollMode.Continuous,
-          scrollOffsetY: -40,
-          enableCursor: true,
-          enableAnimatedBeatCursor: true,
-          enableElementHighlighting: true
-        }
-      });
-
-      api.scoreLoaded.on(score => {
-        loadedTracks = Array.from(score.tracks || []);
-        const selected = resolveTracks(activeMode);
-        if (selected.length) {
-          api.renderTracks(selected);
-        }
-        applyAudioMix();
-        if (!soundFontLoaded) {
-          setStatus('악보 로드 완료 · 음원 준비 중…');
-        }
-      });
-
-      api.soundFontLoad.on(e => {
-        if (e && e.total > 0) {
-          const pct = Math.min(100, Math.floor((e.loaded / e.total) * 100));
-          setStatus('음원 로딩 중… ' + pct + '%');
-        }
-      });
-
-      api.soundFontLoaded.on(() => {
-        soundFontLoaded = true;
-        updateReadyState();
-      });
-
-      api.playerReady.on(() => {
-        playerReady = true;
-        updateReadyState();
-      });
-
-      api.playerStateChanged.on(e => {
-        isPlaying = (e && e.state === 1);
-        playBtn.textContent = isPlaying ? '⏸ 일시정지' : '▶ 재생';
-      });
-
-      api.playerPositionChanged.on(e => {
-        const sec = Math.floor((e.currentTime || 0) / 1000);
-        if (sec !== lastSecondShown) {
-          lastSecondShown = sec;
-          timeEl.textContent = fmtTime(e.currentTime) + ' / ' + fmtTime(e.endTime);
-        }
-      });
-
-      api.error.on(err => {
-        console.error('alphaTab error:', err);
-        setStatus('플레이어 오류: ' + (err && err.message ? err.message : '콘솔 확인'), 'error');
-      });
-
-      playBtn.addEventListener('click', () => api.playPause());
-      stopBtn.addEventListener('click', () => {
-        api.stop();
-        lastSecondShown = -1;
-        timeEl.textContent = '00:00 / ' + (timeEl.textContent.split(' / ')[1] || '00:00');
-      });
-
-      speedBtns.forEach(btn => {
+      tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          const spd = parseFloat(btn.dataset.speed || '1');
-          api.playbackSpeed = spd;
-          speedBtns.forEach(b => b.classList.toggle('active', b === btn));
-          bpmEl.textContent = Math.round(BASE_BPM * spd) + ' BPM';
+          const target = btn.dataset.studioTab;
+          if (target === activeStudioTab) return;
+          activeStudioTab = target;
+          tabBtns.forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          if (target === 'yt') {
+            if (alphaTabApi) {
+              try { alphaTabApi.pause(); } catch (_) {}
+            }
+            panelAt.style.display = 'none';
+            panelYt.style.display = 'block';
+            studioSubtitle.textContent = '유튜브 원곡 영상과 60fps 실시간 동기화';
+            resizeCanvases();
+            renderFrame();
+          } else {
+            if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+              try { ytPlayer.pauseVideo(); } catch (_) {}
+            }
+            panelYt.style.display = 'none';
+            panelAt.style.display = 'block';
+            studioSubtitle.textContent = 'Guitar Pro GP8 악보 · 브라우저 신스 재생';
+            if (!alphaTabInited) {
+              initAlphaTabLazy();
+            } else if (alphaTabApi) {
+              try { alphaTabApi.render(); } catch (_) {}
+            }
+          }
         });
       });
 
-      loopBtn.addEventListener('click', () => {
-        api.isLooping = !api.isLooping;
-        loopBtn.classList.toggle('active', api.isLooping);
+      // ============================================================
+      // TAB 1: YouTube Live-Sync 6-String Tab + 22-Fret Neck Viewer
+      // ============================================================
+      const ytPlayBtn = document.getElementById('yt-play');
+      const ytRestartBtn = document.getElementById('yt-restart');
+      const ytInfoEl = document.getElementById('yt-info');
+      const ytSpeedBtns = Array.from(document.querySelectorAll('[data-yt-speed]'));
+      const ytPartBtns = Array.from(document.querySelectorAll('[data-yt-part]'));
+      const ytModeBtns = Array.from(document.querySelectorAll('[data-yt-mode]'));
+      const ytPrevPageBtn = document.getElementById('yt-prev-page');
+      const ytNextPageBtn = document.getElementById('yt-next-page');
+      const ytSetABtn = document.getElementById('yt-set-a');
+      const ytSetBBtn = document.getElementById('yt-set-b');
+      const ytLoopBtn = document.getElementById('yt-loop');
+      const ytClearABBtn = document.getElementById('yt-clear-ab');
+      const ytABLabel = document.getElementById('yt-ab-label');
+      const ytSyncMinus = document.getElementById('yt-sync-minus');
+      const ytSyncPlus = document.getElementById('yt-sync-plus');
+      const ytSyncVal = document.getElementById('yt-sync-val');
+      const tabCanvas = document.getElementById('yt-tab-canvas');
+      const neckCanvas = document.getElementById('yt-neck-canvas');
+      const tabCtx = tabCanvas.getContext('2d');
+      const neckCtx = neckCanvas.getContext('2d');
+
+      let syncData = null;
+      let ytPart = 'lead';      // 'lead' | 'rhythm' | 'both'
+      let ytMode = 'scroll';    // 'scroll' | 'page'
+      let playbackRate = 1.0;
+      let syncOffsetMs = 0;
+      let loopA = null;
+      let loopB = null;
+      let loopOn = false;
+
+      // Smooth 60fps clock state
+      let previewTime = 0.0;
+      let anchorYt = 0.0;
+      let anchorPerf = performance.now();
+      let lastPolledYt = -1.0;
+      let manualPageStartBar = null; // 0-based bar index when browsing while paused
+      let lastRenderedInfoKey = '';
+      let layoutMeta = { left: 40, right: 900, pageStartTick: 0, pageEndTick: 7680 };
+
+      function fmtShort(sec) {
+        const s = Math.max(0, sec || 0);
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s % 60);
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function fmtPrecise(sec) {
+        const s = Math.max(0, sec || 0);
+        const m = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return String(m).padStart(2, '0') + ':' + rem;
+      }
+
+      function updateABLabel() {
+        if (loopA === null && loopB === null) {
+          ytABLabel.textContent = '';
+          return;
+        }
+        const aTxt = loopA !== null ? fmtPrecise(loopA) : '--';
+        const bTxt = loopB !== null ? fmtPrecise(loopB) : '--';
+        ytABLabel.textContent = '[' + aTxt + ' ~ ' + bTxt + ']';
+      }
+
+      function timeToTick(sec) {
+        if (!syncData) return 0;
+        const beats = syncData.beats;
+        if (!beats || beats.length < 2) {
+          return Math.max(0, (sec - syncData.offset) * syncData.bpm * 8);
+        }
+        if (sec <= beats[0]) {
+          const dt = Math.max(0.01, beats[1] - beats[0]);
+          return Math.max(0, ((sec - beats[0]) / dt) * 480);
+        }
+        const lastIdx = beats.length - 1;
+        if (sec >= beats[lastIdx]) {
+          const dt = Math.max(0.01, beats[lastIdx] - beats[lastIdx - 1]);
+          return (lastIdx + (sec - beats[lastIdx]) / dt) * 480;
+        }
+        // Binary search beats
+        let lo = 0, hi = lastIdx;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >> 1;
+          if (beats[mid] <= sec) lo = mid;
+          else hi = mid;
+        }
+        const frac = (sec - beats[lo]) / Math.max(0.0001, beats[hi] - beats[lo]);
+        return (lo + frac) * 480;
+      }
+
+      function tickToTime(tick) {
+        if (!syncData) return 0;
+        const beats = syncData.beats;
+        if (!beats || beats.length < 2) {
+          return Math.max(0, syncData.offset + tick / (syncData.bpm * 8));
+        }
+        const bFloat = tick / 480;
+        if (bFloat <= 0) return Math.max(0, beats[0]);
+        const lastIdx = beats.length - 1;
+        if (bFloat >= lastIdx) return beats[lastIdx];
+        const i = Math.floor(bFloat);
+        const frac = bFloat - i;
+        return Math.max(0, beats[i] + frac * (beats[i + 1] - beats[i]));
+      }
+
+      function currentChordAt(sec) {
+        if (!syncData || !syncData.chords || !syncData.chords.length) return '';
+        let found = '';
+        for (let i = 0; i < syncData.chords.length; i++) {
+          const c = syncData.chords[i];
+          if (c.t <= sec && sec < c.e + 0.05) return c.n;
+          if (c.t <= sec) found = c.n;
+          else break;
+        }
+        return found;
+      }
+
+      function techLabel(n) {
+        if (n.q === 'bend') {
+          const idx = Math.min(8, Math.max(0, Math.round(2 * (n.b || 1))));
+          return '↗' + (BEND_LABELS[idx] || '1');
+        }
+        if (n.q === 'vibrato') return '~';
+        if (n.q === 'palmMute') return 'PM';
+        if (n.q === 'hammer') return 'H';
+        if (n.q === 'pull') return 'P';
+        if (n.q === 'slide') return '/';
+        return '';
+      }
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const isSmall = window.innerWidth < 680;
+        const tabH = ytPart === 'both' ? (isSmall ? 300 : 344) : (isSmall ? 196 : 224);
+        tabCanvas.style.height = tabH + 'px';
+        const tw = Math.max(300, Math.floor(tabCanvas.getBoundingClientRect().width || tabCanvas.parentElement.clientWidth || 860));
+        tabCanvas.width = Math.floor(tw * dpr);
+        tabCanvas.height = Math.floor(tabH * dpr);
+        tabCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const neckH = isSmall ? 110 : 124;
+        neckCanvas.style.height = neckH + 'px';
+        const nw = Math.max(300, Math.floor(neckCanvas.getBoundingClientRect().width || neckCanvas.parentElement.clientWidth || 860));
+        neckCanvas.width = Math.floor(nw * dpr);
+        neckCanvas.height = Math.floor(neckH * dpr);
+        neckCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawTabCanvas(syncT) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = tabCanvas.width / dpr;
+        const h = tabCanvas.height / dpr;
+        const ctx = tabCtx;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#121620';
+        ctx.fillRect(0, 0, w, h);
+
+        if (!syncData) {
+          ctx.fillStyle = '#9ca3af';
+          ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('타브 데이터를 불러오는 중…', w / 2, h / 2);
+          return;
+        }
+
+        const meter = syncData.meter || 4;
+        const barTicks = meter * 480;
+        const curTick = timeToTick(syncT);
+        const isSmall = w < 520;
+        const leftPad = isSmall ? 34 : 46;
+        const rightPad = 14;
+        const plotW = Math.max(120, w - leftPad - rightPad);
+
+        const staves = ytPart === 'both'
+          ? [
+              { id: 'lead', label: 'LEAD', notes: syncData.tracks.lead, base: '#fbbf24', active: '#f97316', top: 56, bottom: h * 0.50 },
+              { id: 'rhythm', label: 'RHYTHM', notes: syncData.tracks.rhythm, base: '#5eead4', active: '#14b8a6', top: h * 0.64, bottom: h - 22 },
+            ]
+          : ytPart === 'rhythm'
+            ? [{ id: 'rhythm', label: 'RHYTHM', notes: syncData.tracks.rhythm, base: '#5eead4', active: '#14b8a6', top: 60, bottom: h - 24 }]
+            : [{ id: 'lead', label: 'LEAD', notes: syncData.tracks.lead, base: '#fbbf24', active: '#f97316', top: 60, bottom: h - 24 }];
+
+        if (ytMode === 'page') {
+          const barsPerPage = w < 900 ? 2 : 4;
+          const autoStartBar = Math.max(0, Math.floor(curTick / (barsPerPage * barTicks)) * barsPerPage);
+          const startBar = manualPageStartBar !== null ? manualPageStartBar : autoStartBar;
+          const startTick = startBar * barTicks;
+          const endTick = (startBar + barsPerPage) * barTicks;
+          const spanTicks = endTick - startTick;
+          const xOf = tk => leftPad + ((tk - startTick) / spanTicks) * plotW;
+          layoutMeta = { left: leftPad, right: leftPad + plotW, pageStartTick: startTick, pageEndTick: endTick, syncT };
+
+          // Highlight active bar lightly
+          const curBarIdx = Math.floor(curTick / barTicks);
+          if (curBarIdx >= startBar && curBarIdx < startBar + barsPerPage) {
+            const bx0 = xOf(curBarIdx * barTicks);
+            const bw = (barTicks / spanTicks) * plotW;
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.08)';
+            ctx.fillRect(bx0, 34, bw, h - 48);
+          }
+
+          // Vertical beat & bar lines + bar numbers (top lane y=11)
+          for (let b = 0; b <= barsPerPage; b++) {
+            const tk = (startBar + b) * barTicks;
+            const bx = xOf(tk);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(bx, staves[0].top);
+            ctx.lineTo(bx, staves[staves.length - 1].bottom);
+            ctx.stroke();
+
+            if (b < barsPerPage) {
+              const barNum = startBar + b + 1;
+              if (barNum <= syncData.bars) {
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(barNum).padStart(2, '0'), bx + 4, 12);
+              }
+              for (let q = 1; q < meter; q++) {
+                const qx = xOf(tk + q * 480);
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(qx, staves[0].top);
+                ctx.lineTo(qx, staves[staves.length - 1].bottom);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Chord symbols on their own lane (y=26, never overlaps bar numbers!)
+          ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          let lastChordX = -100;
+          for (let i = 0; i < syncData.chords.length; i++) {
+            const c = syncData.chords[i];
+            if (c.tk < startTick || c.tk >= endTick) continue;
+            const cx = xOf(c.tk) + 3;
+            if (cx < lastChordX + 34 || cx > leftPad + plotW - 24) continue;
+            ctx.fillStyle = '#fdba74';
+            ctx.fillText(c.n, cx, 26);
+            lastChordX = cx + c.n.length * 7;
+          }
+
+          // Draw staves and notes
+          for (const st of staves) {
+            const gap = (st.bottom - st.top) / 5;
+            if (staves.length > 1) {
+              ctx.fillStyle = st.active;
+              ctx.font = '800 10px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.textAlign = 'left';
+              ctx.fillText(st.label, leftPad, st.top - 13);
+            }
+            for (let s = 0; s < 6; s++) {
+              const sy = st.top + s * gap;
+              ctx.strokeStyle = s >= 4 ? 'rgba(148,163,184,0.34)' : 'rgba(148,163,184,0.24)';
+              ctx.lineWidth = 0.8 + s * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(leftPad, sy);
+              ctx.lineTo(leftPad + plotW, sy);
+              ctx.stroke();
+
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(STRING_NAMES[s], leftPad - 10, sy);
+            }
+
+            // Visible notes in [startTick, endTick)
+            const notes = st.notes;
+            for (let i = 0; i < notes.length; i++) {
+              const n = notes[i];
+              if (n.tk < startTick) continue;
+              if (n.tk >= endTick) break;
+              const nx = xOf(n.tk);
+              const ny = st.top + (n.s - 1) * gap;
+              const isAct = syncT >= n.t - 0.025 && syncT <= n.e + 0.03;
+              drawNoteBadge(ctx, nx, ny, n, isAct, st.base, st.active, isSmall);
+            }
+          }
+
+          // Vertical glowing playhead
+          if (curTick >= startTick && curTick <= endTick) {
+            const px = xOf(curTick);
+            drawPlayhead(ctx, px, 34, h - 10);
+          }
+        } else {
+          // CONTINUOUS SCROLL MODE: generous 340 px/s so 214 BPM 16ths (70 ms) never overlap!
+          const pxPerSec = isSmall ? 245 : 340;
+          const headX = leftPad + plotW * 0.24;
+          const tMin = syncT - (headX - leftPad) / pxPerSec - 0.3;
+          const tMax = syncT + (leftPad + plotW - headX) / pxPerSec + 0.3;
+          const xOfT = t => headX + (t - syncT) * pxPerSec;
+          layoutMeta = { left: leftPad, right: leftPad + plotW, headX, pxPerSec, syncT };
+
+          // Barlines + beat lines (bar numbers on top lane y=12)
+          const beats = syncData.beats;
+          for (let i = 0; i < beats.length; i++) {
+            const bt = beats[i];
+            if (bt < tMin || bt > tMax) continue;
+            const bx = xOfT(bt);
+            if (bx < leftPad || bx > leftPad + plotW) continue;
+            const isBar = (i % meter === 0);
+            ctx.strokeStyle = isBar ? 'rgba(148,163,184,0.45)' : 'rgba(148,163,184,0.12)';
+            ctx.lineWidth = isBar ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.moveTo(bx, staves[0].top);
+            ctx.lineTo(bx, staves[staves.length - 1].bottom);
+            ctx.stroke();
+            if (isBar) {
+              const barNum = Math.floor(i / meter) + 1;
+              ctx.fillStyle = '#cbd5e1';
+              ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(String(barNum).padStart(2, '0'), bx + 4, 12);
+            }
+          }
+
+          // Chords on their own lane (y=26, never overlaps bar numbers!)
+          ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          let lastChordX = -100;
+          for (let i = 0; i < syncData.chords.length; i++) {
+            const c = syncData.chords[i];
+            if (c.t < tMin || c.t > tMax) continue;
+            const cx = xOfT(c.t) + 3;
+            if (cx < leftPad + 4 || cx > leftPad + plotW - 24 || cx < lastChordX + 34) continue;
+            ctx.fillStyle = '#fdba74';
+            ctx.fillText(c.n, cx, 26);
+            lastChordX = cx + c.n.length * 7;
+          }
+
+          // Draw staves
+          for (const st of staves) {
+            const gap = (st.bottom - st.top) / 5;
+            if (staves.length > 1) {
+              ctx.fillStyle = st.active;
+              ctx.font = '800 10px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.textAlign = 'left';
+              ctx.fillText(st.label, leftPad, st.top - 13);
+            }
+            for (let s = 0; s < 6; s++) {
+              const sy = st.top + s * gap;
+              ctx.strokeStyle = s >= 4 ? 'rgba(148,163,184,0.34)' : 'rgba(148,163,184,0.24)';
+              ctx.lineWidth = 0.8 + s * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(leftPad, sy);
+              ctx.lineTo(leftPad + plotW, sy);
+              ctx.stroke();
+
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(STRING_NAMES[s], leftPad - 10, sy);
+            }
+
+            // Clip notes cleanly to plot area
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(leftPad - 4, 34, plotW + 8, h - 34);
+            ctx.clip();
+
+            const notes = st.notes;
+            for (let i = 0; i < notes.length; i++) {
+              const n = notes[i];
+              if (n.e < tMin) continue;
+              if (n.t > tMax) break;
+              const nx = xOfT(n.t);
+              const nxEnd = xOfT(n.e);
+              const ny = st.top + (n.s - 1) * gap;
+              const isAct = syncT >= n.t - 0.025 && syncT <= n.e + 0.03;
+              // Sustain tail bar
+              if (nxEnd - nx > 12) {
+                ctx.fillStyle = isAct ? 'rgba(249,115,22,0.45)' : (st.id === 'rhythm' ? 'rgba(45,212,191,0.18)' : 'rgba(251,191,36,0.18)');
+                roundRectPath(ctx, nx, ny - 3, nxEnd - nx, 6, 3);
+                ctx.fill();
+              }
+              drawNoteBadge(ctx, nx, ny, n, isAct, st.base, st.active, isSmall);
+            }
+            ctx.restore();
+          }
+
+          drawPlayhead(ctx, headX, 34, h - 10);
+        }
+      }
+
+      function drawNoteBadge(ctx, x, y, n, isActive, baseColor, activeColor, isSmall) {
+        const label = String(n.f);
+        const bw = label.length > 1 ? (isSmall ? 16 : 19) : (isSmall ? 13 : 16);
+        const bh = isSmall ? 14 : 17;
+        if (isActive) {
+          ctx.save();
+          ctx.shadowColor = activeColor;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = activeColor;
+          roundRectPath(ctx, x - bw / 2, y - bh / 2, bw, bh, 5);
+          ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#0c0e12';
+          ctx.font = '800 ' + (isSmall ? 10 : 11.5) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+        } else {
+          ctx.fillStyle = '#181d29';
+          ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+          ctx.lineWidth = 1;
+          roundRectPath(ctx, x - bw / 2, y - bh / 2, bw, bh, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = baseColor;
+          ctx.font = '700 ' + (isSmall ? 10 : 11.5) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+        }
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+
+        const tl = techLabel(n);
+        if (tl) {
+          ctx.fillStyle = isActive ? '#ffedd5' : '#93c5fd';
+          ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText(tl, x, y - bh / 2 - 5);
+        }
+      }
+
+      function drawPlayhead(ctx, px, topY, bottomY) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+        ctx.fillRect(px - 6, topY, 12, bottomY - topY);
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#f97316';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(px, topY);
+        ctx.lineTo(px, bottomY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(px - 5, topY - 1);
+        ctx.lineTo(px + 5, topY - 1);
+        ctx.lineTo(px, topY + 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawNeckCanvas(syncT) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = neckCanvas.width / dpr;
+        const h = neckCanvas.height / dpr;
+        const ctx = neckCtx;
+        ctx.clearRect(0, 0, w, h);
+
+        const maxFret = (syncData && syncData.maxFret) || 22;
+        const left = 32;
+        const right = w - 12;
+        const top = 12;
+        const bottom = h - 24;
+        const neckW = Math.max(120, right - left);
+        const neckH = bottom - top;
+        const maxD = 1 - Math.pow(2, -maxFret / 12);
+        const fretX = f => left + ((1 - Math.pow(2, -f / 12)) / maxD) * neckW;
+
+        // Rosewood fretboard wood gradient
+        const grad = ctx.createLinearGradient(0, top, 0, bottom);
+        grad.addColorStop(0, '#2c221d');
+        grad.addColorStop(0.5, '#3b2b22');
+        grad.addColorStop(1, '#261d18');
+        ctx.fillStyle = grad;
+        roundRectPath(ctx, left, top, neckW, neckH, 4);
+        ctx.fill();
+
+        // Nut bar
+        ctx.fillStyle = '#e7e2d5';
+        ctx.fillRect(left - 3, top - 1, 5, neckH + 2);
+
+        // Fret wires + pearl inlay dots + numbers
+        const singleDots = [3, 5, 7, 9, 15, 17, 19, 21];
+        for (let f = 1; f <= maxFret; f++) {
+          const x = fretX(f);
+          const xPrev = fretX(f - 1);
+          const xc = 0.5 * (xPrev + x);
+
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+          ctx.lineWidth = f === 12 ? 2 : 1.25;
+          ctx.beginPath();
+          ctx.moveTo(x, top);
+          ctx.lineTo(x, bottom);
+          ctx.stroke();
+
+          if (singleDots.includes(f)) {
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.34)';
+            ctx.beginPath();
+            ctx.arc(xc, top + neckH / 2, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (f === 12) {
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.42)';
+            ctx.beginPath();
+            ctx.arc(xc, top + neckH * 0.28, 4.2, 0, Math.PI * 2);
+            ctx.arc(xc, top + neckH * 0.72, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (f === 1 || [3, 5, 7, 9, 12, 15, 17, 19].includes(f) || f === maxFret) {
+            ctx.fillStyle = (f === 12 || f === maxFret) ? '#fde68a' : '#9ca3af';
+            ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(String(f), xc, bottom + 6);
+          }
+        }
+
+        // 6 Strings
+        const gap = neckH / 5;
+        for (let s = 0; s < 6; s++) {
+          const sy = top + s * gap;
+          ctx.strokeStyle = s >= 3 ? '#cbd5e1' : '#e2e8f0';
+          ctx.globalAlpha = 0.48 + s * 0.06;
+          ctx.lineWidth = 0.9 + s * 0.36;
+          ctx.beginPath();
+          ctx.moveTo(left - 2, sy);
+          ctx.lineTo(right, sy);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(STRING_NAMES[s], left - 10, sy);
+        }
+
+        if (!syncData) return;
+        const layers = ytPart === 'both'
+          ? [
+              { notes: syncData.tracks.rhythm, color: '#14b8a6', glow: '#2dd4bf' },
+              { notes: syncData.tracks.lead, color: '#f97316', glow: '#fb923c' },
+            ]
+          : ytPart === 'rhythm'
+            ? [{ notes: syncData.tracks.rhythm, color: '#14b8a6', glow: '#2dd4bf' }]
+            : [{ notes: syncData.tracks.lead, color: '#f97316', glow: '#fb923c' }];
+
+        // Draw upcoming faint preview dots (+0.35s)
+        for (const layer of layers) {
+          for (let i = 0; i < layer.notes.length; i++) {
+            const n = layer.notes[i];
+            if (n.t <= syncT + 0.02) continue;
+            if (n.t > syncT + 0.35) break;
+            const sy = top + (n.s - 1) * gap;
+            const dx = n.f === 0 ? left - 1 : 0.5 * (fretX(n.f - 1) + fretX(n.f));
+            ctx.strokeStyle = layer.glow;
+            ctx.globalAlpha = 0.42;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(dx, sy, 6.2, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        // Draw active glowing notes
+        for (const layer of layers) {
+          for (let i = 0; i < layer.notes.length; i++) {
+            const n = layer.notes[i];
+            if (n.e < syncT - 0.03) continue;
+            if (n.t > syncT + 0.025) break;
+            const sy = top + (n.s - 1) * gap;
+            const dx = n.f === 0 ? left - 1 : 0.5 * (fretX(n.f - 1) + fretX(n.f));
+            ctx.save();
+            ctx.shadowColor = layer.glow;
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = layer.color;
+            ctx.beginPath();
+            ctx.arc(dx, sy, 9.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = '#0c0e12';
+            ctx.font = '800 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(n.f), dx, sy + 0.5);
+          }
+        }
+      }
+
+      function renderFrame() {
+        const rawT = previewTime;
+        const syncT = Math.max(0, rawT + syncOffsetMs / 1000);
+        if (syncData) {
+          const meter = syncData.meter || 4;
+          const curTick = timeToTick(syncT);
+          const curBar = Math.min(syncData.bars, Math.max(1, Math.floor(curTick / (meter * 480)) + 1));
+          const chord = currentChordAt(syncT) || '-';
+          const infoKey = curBar + '|' + chord + '|' + Math.floor(rawT * 10);
+          if (infoKey !== lastRenderedInfoKey) {
+            lastRenderedInfoKey = infoKey;
+            ytInfoEl.textContent =
+              'Bar ' + String(curBar).padStart(2, '0') + ' / ' + syncData.bars +
+              ' · ' + chord +
+              ' · ' + fmtPrecise(rawT) + ' / ' + fmtShort(syncData.duration);
+          }
+        }
+        drawTabCanvas(syncT);
+        drawNeckCanvas(syncT);
+      }
+
+      function seekToSeconds(sec) {
+        const maxDur = (syncData && syncData.duration) || 108;
+        const clamped = Math.max(0, Math.min(maxDur, sec));
+        previewTime = clamped;
+        anchorYt = clamped;
+        anchorPerf = performance.now();
+        lastPolledYt = clamped;
+        manualPageStartBar = null;
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+          try { ytPlayer.seekTo(clamped, true); } catch (_) {}
+        }
+        renderFrame();
+      }
+      window.__studioSeek = seekToSeconds;
+
+      function tickLoop(now) {
+        if (activeStudioTab === 'yt') {
+          if (ytReady && ytPlayer && ytState === 1 && typeof ytPlayer.getCurrentTime === 'function') {
+            let ytT = lastPolledYt;
+            try { ytT = ytPlayer.getCurrentTime(); } catch (_) {}
+            if (Math.abs(ytT - lastPolledYt) > 0.005) {
+              if (Math.abs(ytT - (anchorYt + ((now - anchorPerf) / 1000) * playbackRate)) > 0.16) {
+                anchorYt = ytT;
+                anchorPerf = now;
+              } else {
+                anchorYt = ytT;
+                anchorPerf = now;
+              }
+              lastPolledYt = ytT;
+            }
+            previewTime = anchorYt + ((now - anchorPerf) / 1000) * playbackRate;
+            if (loopOn && loopA !== null && loopB !== null && loopB > loopA + 0.1 && previewTime >= loopB) {
+              seekToSeconds(loopA);
+            }
+            manualPageStartBar = null;
+            renderFrame();
+          }
+        }
+        requestAnimationFrame(tickLoop);
+      }
+
+      // Click anywhere on tab canvas to seek YouTube video!
+      tabCanvas.addEventListener('click', e => {
+        if (!syncData) return;
+        const rect = tabCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        if (x < layoutMeta.left || x > layoutMeta.right) return;
+        let targetSec = previewTime;
+        if (ytMode === 'page') {
+          const frac = (x - layoutMeta.left) / Math.max(1, layoutMeta.right - layoutMeta.left);
+          const tick = layoutMeta.pageStartTick + frac * (layoutMeta.pageEndTick - layoutMeta.pageStartTick);
+          targetSec = tickToTime(tick) - syncOffsetMs / 1000;
+        } else {
+          const dx = x - layoutMeta.headX;
+          targetSec = (layoutMeta.syncT + dx / layoutMeta.pxPerSec) - syncOffsetMs / 1000;
+        }
+        seekToSeconds(targetSec);
       });
 
-      clearRangeBtn.addEventListener('click', () => {
-        api.playbackRange = null;
-        if (typeof api.clearPlaybackRangeHighlight === 'function') {
-          api.clearPlaybackRangeHighlight();
+      ytPlayBtn.addEventListener('click', () => {
+        if (!ytReady || !ytPlayer) return;
+        if (ytState === 1) ytPlayer.pauseVideo();
+        else ytPlayer.playVideo();
+      });
+
+      ytRestartBtn.addEventListener('click', () => seekToSeconds(0));
+
+      ytSpeedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          playbackRate = parseFloat(btn.dataset.ytSpeed || '1');
+          ytSpeedBtns.forEach(b => b.classList.toggle('active', b === btn));
+          if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+            try { ytPlayer.setPlaybackRate(playbackRate); } catch (_) {}
+          }
+        });
+      });
+
+      ytPartBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          ytPart = btn.dataset.ytPart || 'lead';
+          ytPartBtns.forEach(b => b.classList.toggle('active', b === btn));
+          resizeCanvases();
+          renderFrame();
+        });
+      });
+
+      ytModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          ytMode = btn.dataset.ytMode || 'page';
+          ytModeBtns.forEach(b => b.classList.toggle('active', b === btn));
+          manualPageStartBar = null;
+          renderFrame();
+        });
+      });
+
+      ytPrevPageBtn.addEventListener('click', () => {
+        if (!syncData) return;
+        const barsPerPage = tabCanvas.getBoundingClientRect().width < 900 ? 2 : 4;
+        const curStart = manualPageStartBar !== null
+          ? manualPageStartBar
+          : Math.floor(timeToTick(previewTime) / (barsPerPage * syncData.meter * 480)) * barsPerPage;
+        manualPageStartBar = Math.max(0, curStart - barsPerPage);
+        renderFrame();
+      });
+
+      ytNextPageBtn.addEventListener('click', () => {
+        if (!syncData) return;
+        const barsPerPage = tabCanvas.getBoundingClientRect().width < 900 ? 2 : 4;
+        const curStart = manualPageStartBar !== null
+          ? manualPageStartBar
+          : Math.floor(timeToTick(previewTime) / (barsPerPage * syncData.meter * 480)) * barsPerPage;
+        manualPageStartBar = Math.min(Math.max(0, syncData.bars - barsPerPage), curStart + barsPerPage);
+        renderFrame();
+      });
+
+      ytSetABtn.addEventListener('click', () => {
+        loopA = previewTime;
+        if (loopB !== null && loopB <= loopA) loopB = null;
+        updateABLabel();
+      });
+      ytSetBBtn.addEventListener('click', () => {
+        if (loopA === null) loopA = Math.max(0, previewTime - 4);
+        loopB = Math.max(loopA + 0.5, previewTime);
+        loopOn = true;
+        ytLoopBtn.classList.add('active');
+        updateABLabel();
+      });
+      ytLoopBtn.addEventListener('click', () => {
+        loopOn = !loopOn;
+        ytLoopBtn.classList.toggle('active', loopOn);
+      });
+      ytClearABBtn.addEventListener('click', () => {
+        loopA = null; loopB = null; loopOn = false;
+        ytLoopBtn.classList.remove('active');
+        updateABLabel();
+      });
+
+      ytSyncMinus.addEventListener('click', () => {
+        syncOffsetMs = Math.max(-1000, syncOffsetMs - 50);
+        ytSyncVal.textContent = (syncOffsetMs > 0 ? '+' : '') + syncOffsetMs + 'ms';
+        renderFrame();
+      });
+      ytSyncPlus.addEventListener('click', () => {
+        syncOffsetMs = Math.min(1000, syncOffsetMs + 50);
+        ytSyncVal.textContent = (syncOffsetMs > 0 ? '+' : '') + syncOffsetMs + 'ms';
+        renderFrame();
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeStudioTab === 'yt') {
+          resizeCanvases();
+          renderFrame();
         }
       });
 
-      metroBtn.addEventListener('click', () => {
-        const on = api.metronomeVolume > 0;
-        api.metronomeVolume = on ? 0 : 0.7;
-        metroBtn.classList.toggle('active', !on);
-      });
+      // Load compact sync JSON
+      fetch('files/tab_sync.json')
+        .then(r => r.json())
+        .then(data => {
+          syncData = data;
+          resizeCanvases();
+          renderFrame();
+        })
+        .catch(err => {
+          console.error('Failed to load tab_sync.json:', err);
+          ytInfoEl.textContent = '타브 데이터 로드 실패';
+        });
 
-      countinBtn.addEventListener('click', () => {
-        const on = api.countInVolume > 0;
-        api.countInVolume = on ? 0 : 0.7;
-        countinBtn.classList.toggle('active', !on);
-      });
+      // Initialize YouTube IFrame Player API
+      window.onYouTubeIframeAPIReady = function () {
+        const pv = { playsinline: 1, rel: 0, modestbranding: 1, enablejsapi: 1 };
+        if (window.location.protocol.startsWith('http')) {
+          pv.origin = window.location.origin;
+        }
+        ytPlayer = new YT.Player('yt-player', {
+          videoId: 'Dw9eCVRa1oI',
+          playerVars: pv,
+          events: {
+            onReady: () => { ytReady = true; },
+            onStateChange: e => {
+              ytState = e.data;
+              ytPlayBtn.textContent = ytState === 1 ? '⏸ 일시정지' : '▶ 재생';
+              if (ytState === 1) {
+                try {
+                  anchorYt = ytPlayer.getCurrentTime();
+                  lastPolledYt = anchorYt;
+                  anchorPerf = performance.now();
+                } catch (_) {}
+              } else if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                try {
+                  previewTime = ytPlayer.getCurrentTime();
+                  renderFrame();
+                } catch (_) {}
+              }
+            }
+          }
+        });
+      };
 
-      partBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeMode = btn.dataset.part || 'lead';
-          partBtns.forEach(b => b.classList.toggle('active', b === btn));
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      document.head.appendChild(ytScript);
+
+      resizeCanvases();
+      renderFrame();
+      requestAnimationFrame(tickLoop);
+
+      // ============================================================
+      // TAB 2: alphaTab 1.9.0 Synth Player (Lazy-loaded on click)
+      // ============================================================
+      function initAlphaTabLazy() {
+        alphaTabInited = true;
+        const statusEl = document.getElementById('at-status');
+        statusEl.textContent = '엔진 로딩 중…';
+        const script = document.createElement('script');
+        script.src = 'player/alphaTab.min.js';
+        script.onload = startAlphaTab;
+        script.onerror = () => {
+          statusEl.textContent = 'alphaTab 로드 실패';
+          statusEl.className = 'status-pill error';
+        };
+        document.head.appendChild(script);
+      }
+
+      function startAlphaTab() {
+        const BASE_BPM = 214;
+        const statusEl = document.getElementById('at-status');
+        const playBtn = document.getElementById('btn-play');
+        const stopBtn = document.getElementById('btn-stop');
+        const timeEl = document.getElementById('at-time');
+        const bpmEl = document.getElementById('at-bpm');
+        const loopBtn = document.getElementById('btn-loop');
+        const clearRangeBtn = document.getElementById('btn-clear-range');
+        const metroBtn = document.getElementById('btn-metro');
+        const countinBtn = document.getElementById('btn-countin');
+        const soloBtn = document.getElementById('btn-solo');
+        const viewBtn = document.getElementById('btn-view');
+        const viewportEl = document.getElementById('at-viewport');
+        const targetEl = document.getElementById('alphaTab');
+        const speedBtns = Array.from(document.querySelectorAll('[data-speed]'));
+        const partBtns = Array.from(document.querySelectorAll('[data-part]'));
+
+        let activeMode = 'lead';
+        let soloOnly = false;
+        let tabOnly = false;
+        let playerReady = false;
+        let soundFontLoaded = false;
+        let lastSecondShown = -1;
+        let loadedTracks = [];
+
+        function setStatus(text, kind) {
+          statusEl.textContent = text;
+          statusEl.className = 'status-pill' + (kind ? ' ' + kind : '');
+        }
+        function fmtTime(ms) {
+          const totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+          return String(Math.floor(totalSec / 60)).padStart(2, '0') + ':' + String(totalSec % 60).padStart(2, '0');
+        }
+        function resolveTracks(mode) {
+          if (!loadedTracks.length) return [];
+          const leadTrack = loadedTracks.find(t => /lead/i.test(t.name)) || loadedTracks[0];
+          const rhythmTrack = loadedTracks.find(t => /rhythm/i.test(t.name)) || loadedTracks[1] || loadedTracks[0];
+          if (mode === 'lead') return [leadTrack];
+          if (mode === 'rhythm') return [rhythmTrack];
+          if (mode === 'both') return leadTrack === rhythmTrack ? [leadTrack] : [leadTrack, rhythmTrack];
+          return loadedTracks.slice();
+        }
+        function applyAudioMix() {
+          if (!loadedTracks.length || !alphaTabApi) return;
           const selected = resolveTracks(activeMode);
-          if (selected.length) {
-            api.renderTracks(selected);
+          try {
+            alphaTabApi.changeTrackSolo(loadedTracks, false);
+            if (soloOnly && activeMode !== 'all') alphaTabApi.changeTrackSolo(selected, true);
+          } catch (_) {}
+          soloBtn.classList.toggle('active', soloOnly);
+          soloBtn.textContent = soloOnly ? '선택 파트만 듣기' : '전체 반주와 같이 듣기';
+        }
+        function updateReadyState() {
+          if (playerReady && soundFontLoaded) {
+            playBtn.disabled = false;
+            setStatus('준비 완료 · 재생 가능', 'ready');
           }
-          applyAudioMix();
+        }
+
+        const scoreUrl = new URL('files/Magnolia_Eclair_Full.gp', window.location.href).href;
+        const sfUrl = new URL('player/soundfont/sonivox.sf2', window.location.href).href;
+        const fontDir = new URL('player/font/', window.location.href).href;
+        const scriptUrl = new URL('player/alphaTab.min.js', window.location.href).href;
+
+        const api = new alphaTab.AlphaTabApi(targetEl, {
+          core: { file: scoreUrl, fontDirectory: fontDir, scriptFile: scriptUrl, tracks: [0], useWorkers: true },
+          display: { scale: window.innerWidth < 560 ? 0.8 : 0.95, stretchForce: 0.95, staveProfile: alphaTab.StaveProfile.ScoreTab },
+          player: {
+            playerMode: alphaTab.PlayerMode.EnabledSynthesizer,
+            soundFont: sfUrl,
+            scrollElement: viewportEl,
+            scrollMode: alphaTab.ScrollMode.Continuous,
+            scrollOffsetY: -40,
+            enableCursor: true,
+            enableAnimatedBeatCursor: true,
+            enableElementHighlighting: true
+          }
         });
-      });
+        alphaTabApi = api;
 
-      soloBtn.addEventListener('click', () => {
-        soloOnly = !soloOnly;
-        applyAudioMix();
-      });
+        api.scoreLoaded.on(score => {
+          loadedTracks = Array.from(score.tracks || []);
+          const selected = resolveTracks(activeMode);
+          if (selected.length) api.renderTracks(selected);
+          applyAudioMix();
+          if (!soundFontLoaded) setStatus('악보 로드 완료 · 음원 준비 중…');
+        });
+        api.soundFontLoad.on(e => {
+          if (e && e.total > 0) setStatus('음원 로딩 중… ' + Math.min(100, Math.floor((e.loaded / e.total) * 100)) + '%');
+        });
+        api.soundFontLoaded.on(() => { soundFontLoaded = true; updateReadyState(); });
+        api.playerReady.on(() => { playerReady = true; updateReadyState(); });
+        api.playerStateChanged.on(e => {
+          playBtn.textContent = (e && e.state === 1) ? '⏸ 일시정지' : '▶ 재생';
+        });
+        api.playerPositionChanged.on(e => {
+          const sec = Math.floor((e.currentTime || 0) / 1000);
+          if (sec !== lastSecondShown) {
+            lastSecondShown = sec;
+            timeEl.textContent = fmtTime(e.currentTime) + ' / ' + fmtTime(e.endTime);
+          }
+        });
+        api.error.on(err => {
+          console.error('alphaTab error:', err);
+          setStatus('플레이어 오류: ' + (err && err.message ? err.message : '콘솔 확인'), 'error');
+        });
 
-      viewBtn.addEventListener('click', () => {
-        tabOnly = !tabOnly;
-        api.settings.display.staveProfile = tabOnly
-          ? alphaTab.StaveProfile.Tab
-          : alphaTab.StaveProfile.ScoreTab;
-        api.updateSettings();
-        api.render();
-        viewBtn.classList.toggle('active', tabOnly);
-        viewBtn.textContent = tabOnly ? '타브만' : '타브 + 오선보';
-      });
+        playBtn.addEventListener('click', () => api.playPause());
+        stopBtn.addEventListener('click', () => {
+          api.stop();
+          lastSecondShown = -1;
+          timeEl.textContent = '00:00 / ' + (timeEl.textContent.split(' / ')[1] || '00:00');
+        });
+        speedBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const spd = parseFloat(btn.dataset.speed || '1');
+            api.playbackSpeed = spd;
+            speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+            bpmEl.textContent = Math.round(BASE_BPM * spd) + ' BPM';
+          });
+        });
+        loopBtn.addEventListener('click', () => {
+          api.isLooping = !api.isLooping;
+          loopBtn.classList.toggle('active', api.isLooping);
+        });
+        clearRangeBtn.addEventListener('click', () => {
+          api.playbackRange = null;
+          if (typeof api.clearPlaybackRangeHighlight === 'function') api.clearPlaybackRangeHighlight();
+        });
+        metroBtn.addEventListener('click', () => {
+          const on = api.metronomeVolume > 0;
+          api.metronomeVolume = on ? 0 : 0.7;
+          metroBtn.classList.toggle('active', !on);
+        });
+        countinBtn.addEventListener('click', () => {
+          const on = api.countInVolume > 0;
+          api.countInVolume = on ? 0 : 0.7;
+          countinBtn.classList.toggle('active', !on);
+        });
+        partBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeMode = btn.dataset.part || 'lead';
+            partBtns.forEach(b => b.classList.toggle('active', b === btn));
+            const selected = resolveTracks(activeMode);
+            if (selected.length) api.renderTracks(selected);
+            applyAudioMix();
+          });
+        });
+        soloBtn.addEventListener('click', () => { soloOnly = !soloOnly; applyAudioMix(); });
+        viewBtn.addEventListener('click', () => {
+          tabOnly = !tabOnly;
+          api.settings.display.staveProfile = tabOnly ? alphaTab.StaveProfile.Tab : alphaTab.StaveProfile.ScoreTab;
+          api.updateSettings();
+          api.render();
+          viewBtn.classList.toggle('active', tabOnly);
+          viewBtn.textContent = tabOnly ? '타브만' : '타브 + 오선보';
+        });
+      }
 
       window.addEventListener('keydown', e => {
         if (e.code !== 'Space') return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'AUDIO' || tag === 'A') return;
-        if (playBtn.disabled) return;
-        e.preventDefault();
-        api.playPause();
+        if (activeStudioTab === 'yt') {
+          if (ytReady && ytPlayer) {
+            e.preventDefault();
+            if (ytState === 1) ytPlayer.pauseVideo();
+            else ytPlayer.playVideo();
+          }
+        } else if (alphaTabApi) {
+          e.preventDefault();
+          alphaTabApi.playPause();
+        }
       });
     })();
   </script>
