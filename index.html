@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Magnolia Eclair · 리드/리듬 타브 악보 다운로드</title>
-  <meta name="description" content="길티기어 Xrd OST - Magnolia Eclair 기타 커버 AI 리드·리듬 분리 타브 악보 다운로드 (GP8, GP5, PDF, MusicXML, MIDI, ASCII TXT, MP3 스템)">
+  <title>Magnolia Eclair · 리드/리듬 타브 악보 &amp; 웹 플레이어</title>
+  <meta name="description" content="길티기어 Xrd OST - Magnolia Eclair 기타 커버 AI 리드·리듬 분리 타브 악보 다운로드 및 웹 타브 플레이어 (GP8, GP5, PDF, MusicXML, MIDI, ASCII TXT, MP3 스템)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Magnolia Eclair · 리드/리듬 타브 악보 다운로드">
-  <meta property="og:description" content="길티기어 Xrd OST - Magnolia Eclair v2 정밀 수정본 (214 BPM · Lead 995노트 / Rhythm 1530노트) · GP8 / GP5 / PDF / MusicXML / MIDI / TXT / 전체 ZIP">
+  <meta property="og:title" content="Magnolia Eclair · 리드/리듬 타브 악보 &amp; 웹 플레이어">
+  <meta property="og:description" content="길티기어 Xrd OST - Magnolia Eclair v2 정밀 수정본 (214 BPM · Lead 995노트 / Rhythm 1530노트) · GP8 / GP5 / PDF / MusicXML / MIDI / TXT / 웹 플레이어">
   <meta name="theme-color" content="#0f1115">
   <style>
     :root {
@@ -23,23 +23,24 @@
       --rhythm: #2dd4bf;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
       background: radial-gradient(circle at top, #1b202c 0%, var(--bg) 52%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
       line-height: 1.5;
     }
     .wrap {
-      max-width: 760px;
+      max-width: 920px;
       margin: 0 auto;
     }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 20px;
+      padding: 24px 22px;
       margin-bottom: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
@@ -57,7 +58,7 @@
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 25px;
       line-height: 1.3;
       letter-spacing: -0.02em;
     }
@@ -82,29 +83,48 @@
     }
     .chip strong.lead { color: var(--lead); }
     .chip strong.rhythm { color: var(--rhythm); }
-    .btn-primary {
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+    }
+    .btn-primary, .btn-secondary {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 12px;
-      background: var(--accent);
-      color: #111;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15.5px;
-      transition: background 0.15s ease, transform 0.1s ease;
+      font-size: 15px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
     }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-primary:active { transform: translateY(1px); }
     .btn-primary small { font-weight: 600; opacity: 0.85; }
+    .btn-secondary {
+      background: var(--card-2);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4;
+      font-weight: 700;
+    }
+    .btn-secondary:hover {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: var(--rhythm);
+    }
+    .btn-primary:active, .btn-secondary:active { transform: translateY(1px); }
     .note {
       margin: 12px 0 0;
       font-size: 12.5px;
       color: var(--muted);
       text-align: center;
+      word-break: keep-all;
     }
     section {
       background: var(--card);
@@ -115,12 +135,14 @@
     }
     h2 {
       margin: 0 0 12px;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: #f9fafb;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     h2 span {
       font-size: 12px;
@@ -182,10 +204,187 @@
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
+      cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .btn:hover { border-color: var(--accent); background: #242936; }
     .btn.ghost { background: transparent; color: #cbd5e1; }
+
+    /* Interactive Web Tab Player */
+    #web-player {
+      padding: 18px 18px 18px;
+      scroll-margin-top: 16px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fdba74;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill.ready {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+    }
+    .status-pill.error {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .player-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .ctrl-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 3px;
+    }
+    .pbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #141820;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .pbtn:hover:not(:disabled) {
+      border-color: #4b5563;
+      background: #232836;
+    }
+    .pbtn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .pbtn.play {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+      font-weight: 800;
+      min-width: 88px;
+    }
+    .pbtn.play:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .pbtn.active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: var(--accent);
+      color: #ffedd5;
+    }
+    .pbtn.teal.active {
+      background: rgba(45, 212, 191, 0.2);
+      border-color: var(--rhythm);
+      color: #ccfbf1;
+    }
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: #d1d5db;
+      padding: 0 6px;
+      min-width: 96px;
+      text-align: center;
+    }
+    .bpm-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .player-tip {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      word-break: keep-all;
+    }
+    .at-viewport {
+      position: relative;
+      height: 580px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #fcfcfd;
+      color: #111827;
+      border-radius: 12px;
+      border: 1px solid #374151;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    #alphaTab {
+      min-height: 100%;
+    }
+    /* alphaTab playback cursor & selection styling */
+    .at-cursor-bar {
+      background: rgba(249, 115, 22, 0.14);
+    }
+    .at-cursor-beat {
+      background: rgba(249, 115, 22, 0.85);
+      width: 3px;
+    }
+    .at-selection div {
+      background: rgba(45, 212, 191, 0.22);
+    }
+    .at-highlight * {
+      fill: #ea580c;
+      stroke: #ea580c;
+    }
+    .stem-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .stem-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .stem-card .stem-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+    .stem-card .stem-label.lead { color: var(--lead); }
+    .stem-card .stem-label.rhythm { color: var(--rhythm); }
+    .stem-card audio {
+      width: 100%;
+      height: 34px;
+    }
     footer {
       margin-top: 20px;
       text-align: center;
@@ -195,13 +394,17 @@
     }
     footer a { color: #fdba74; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    @media (max-width: 520px) {
-      body { padding: 14px 12px 36px; }
+    @media (max-width: 640px) {
+      body { padding: 14px 12px 40px; }
       .hero { padding: 18px 16px; }
       h1 { font-size: 20px; }
+      .hero-actions { grid-template-columns: 1fr; }
       .item { flex-direction: column; align-items: stretch; gap: 10px; }
       .actions { justify-content: flex-end; }
       .btn { flex: 1; }
+      .ctrl-sep { display: none; }
+      .at-viewport { height: 480px; }
+      .stem-compare { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -218,198 +421,485 @@
         <span class="chip"><strong class="lead">Lead</strong> 995노트 (94.3%)</span>
         <span class="chip"><strong class="rhythm">Rhythm</strong> 1530노트 (파워코드 519)</span>
       </div>
-      <a class="btn-primary" href="files/Magnolia_Eclair_All_Tabs.zip" download="Magnolia_Eclair_All_Tabs.zip">
-        전체 악보 한 번에 받기 (ZIP) <small>· 651.5 KB</small>
-      </a>
-      <p class="note">GP8 · GP5 · PDF · MusicXML · MIDI · ASCII TXT · CSV (13개 파일 포함 / 오디오 스템은 아래 별도&nbsp;다운로드)</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="files/Magnolia_Eclair_All_Tabs.zip" download="Magnolia_Eclair_All_Tabs.zip">
+          전체 악보 한 번에 받기 (ZIP) <small>· 651.5 KB</small>
+        </a>
+        <a class="btn-secondary" href="#web-player">
+          🎸 웹에서 타브 바로 보며 재생하기 ↓
+        </a>
+      </div>
+      <p class="note">GP8 · GP5 · PDF · MusicXML · MIDI · ASCII TXT · CSV (13개 파일) / 오디오 스템·웹 플레이어는 아래</p>
     </div>
 
     <section>
       <h2>Guitar Pro 악보 <span>Guitar Pro 5 / 7 / 8 · TuxGuitar</span></h2>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">GP8</span><span class="name">전체 합주 (GP8)</span></div>
-            <div class="desc">Lead + Rhythm + Bass + Drums + Keys · <span class="size">92.7 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Full.gp" download="Magnolia_Eclair_Full.gp">다운로드</a>
-          </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">GP8</span><span class="name">전체 합주 (GP8)</span></div>
+          <div class="desc">Lead + Rhythm + Bass + Drums + Keys · <span class="size">92.7 KB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">GP5</span><span class="name">전체 합주 (GP5)</span></div>
-            <div class="desc">구버전 Guitar Pro · TuxGuitar 호환 · <span class="size">46.1 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Full.gp5" download="Magnolia_Eclair_Full.gp5">다운로드</a>
-          </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Full.gp" download="Magnolia_Eclair_Full.gp">다운로드</a>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">LEAD</span><span class="name">리드 기타 (GP8)</span></div>
-            <div class="desc">Distortion Guitar · bend 28 / vibrato 4 / h·p 12 · <span class="size">27.8 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Lead.gp" download="Magnolia_Eclair_Lead.gp">다운로드</a>
-          </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">GP5</span><span class="name">전체 합주 (GP5)</span></div>
+          <div class="desc">구버전 Guitar Pro · TuxGuitar 호환 · <span class="size">46.1 KB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">RHYTHM</span><span class="name">리듬 기타 (GP8)</span></div>
-            <div class="desc">Overdriven Guitar · 팜뮤트 579 / 파워코드 519 · <span class="size">37.4 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Rhythm.gp" download="Magnolia_Eclair_Rhythm.gp">다운로드</a>
-          </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Full.gp5" download="Magnolia_Eclair_Full.gp5">다운로드</a>
         </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">LEAD</span><span class="name">리드 기타 (GP8)</span></div>
+          <div class="desc">Distortion Guitar · bend 28 / vibrato 4 / h·p 12 · <span class="size">27.8 KB</span></div>
+        </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Lead.gp" download="Magnolia_Eclair_Lead.gp">다운로드</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">RHYTHM</span><span class="name">리듬 기타 (GP8)</span></div>
+          <div class="desc">Overdriven Guitar · 팜뮤트 579 / 파워코드 519 · <span class="size">37.4 KB</span></div>
+        </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Rhythm.gp" download="Magnolia_Eclair_Rhythm.gp">다운로드</a>
+        </div>
+      </div>
     </section>
 
     <section>
       <h2>PDF 악보 <span>바로 보기 · 인쇄용</span></h2>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">PDF</span><span class="name">리드 기타 PDF</span></div>
-            <div class="desc">Lead Guitar 타브 악보 (94마디) · <span class="size">186.2 KB</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="files/Magnolia_Eclair_Lead.pdf" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn" href="files/Magnolia_Eclair_Lead.pdf" download="Magnolia_Eclair_Lead.pdf">다운로드</a>
-          </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">PDF</span><span class="name">리드 기타 PDF</span></div>
+          <div class="desc">Lead Guitar 타브 악보 (94마디) · <span class="size">186.2 KB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">PDF</span><span class="name">리듬 기타 PDF</span></div>
-            <div class="desc">Rhythm Guitar 타브 악보 (94마디) · <span class="size">217.8 KB</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="files/Magnolia_Eclair_Rhythm.pdf" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn" href="files/Magnolia_Eclair_Rhythm.pdf" download="Magnolia_Eclair_Rhythm.pdf">다운로드</a>
-          </div>
+        <div class="actions">
+          <a class="btn ghost" href="files/Magnolia_Eclair_Lead.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn" href="files/Magnolia_Eclair_Lead.pdf" download="Magnolia_Eclair_Lead.pdf">다운로드</a>
         </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">PDF</span><span class="name">리듬 기타 PDF</span></div>
+          <div class="desc">Rhythm Guitar 타브 악보 (94마디) · <span class="size">217.8 KB</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="files/Magnolia_Eclair_Rhythm.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn" href="files/Magnolia_Eclair_Rhythm.pdf" download="Magnolia_Eclair_Rhythm.pdf">다운로드</a>
+        </div>
+      </div>
     </section>
 
     <section>
       <h2>MusicXML · MIDI · ASCII 텍스트 <span>MuseScore · DAW · 메모장</span></h2>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">XML</span><span class="name">전체 합주 MusicXML</span></div>
-            <div class="desc">MuseScore / Sibelius / Finale 호환 · <span class="size">1.1 MB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Full.musicxml" download="Magnolia_Eclair_Full.musicxml">다운로드</a>
-          </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">XML</span><span class="name">전체 합주 MusicXML</span></div>
+          <div class="desc">MuseScore / Sibelius / Finale 호환 · <span class="size">1.1 MB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">XML</span><span class="name">리드 기타 MusicXML</span></div>
-            <div class="desc">Lead Guitar 단선 파트 · <span class="size">245.5 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Lead.musicxml" download="Magnolia_Eclair_Lead.musicxml">다운로드</a>
-          </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Full.musicxml" download="Magnolia_Eclair_Full.musicxml">다운로드</a>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">XML</span><span class="name">리듬 기타 MusicXML</span></div>
-            <div class="desc">Rhythm Guitar 단선 파트 · <span class="size">422.1 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Rhythm.musicxml" download="Magnolia_Eclair_Rhythm.musicxml">다운로드</a>
-          </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">XML</span><span class="name">리드 기타 MusicXML</span></div>
+          <div class="desc">Lead Guitar 단선 파트 · <span class="size">245.5 KB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">MIDI</span><span class="name">전체 합주 MIDI</span></div>
-            <div class="desc">DAW 불러오기 · 5트랙 분리 · 214 BPM · <span class="size">37.1 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Full.mid" download="Magnolia_Eclair_Full.mid">다운로드</a>
-          </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Lead.musicxml" download="Magnolia_Eclair_Lead.musicxml">다운로드</a>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">TXT</span><span class="name">ASCII 텍스트 타브</span></div>
-            <div class="desc">리드 &amp; 리듬 6선 텍스트 타브 (94마디 전체 열람) · <span class="size">56.1 KB</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="files/Magnolia_Eclair_Lead_Rhythm_Tab.txt" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn" href="files/Magnolia_Eclair_Lead_Rhythm_Tab.txt" download="Magnolia_Eclair_Lead_Rhythm_Tab.txt">다운로드</a>
-          </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">XML</span><span class="name">리듬 기타 MusicXML</span></div>
+          <div class="desc">Rhythm Guitar 단선 파트 · <span class="size">422.1 KB</span></div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">CSV</span><span class="name">코드 진행 CSV</span></div>
-            <div class="desc">마디/시간별 추정 코드 84개 · <span class="size">2.9 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Chords.csv" download="Magnolia_Eclair_Chords.csv">다운로드</a>
-          </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Rhythm.musicxml" download="Magnolia_Eclair_Rhythm.musicxml">다운로드</a>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">CSV</span><span class="name">노트 타이밍 CSV</span></div>
-            <div class="desc">전체 파트 노트·프렛·테크닉 데이터 · <span class="size">259.6 KB</span></div>
-          </div>
-          <div class="actions">
-            
-            <a class="btn" href="files/Magnolia_Eclair_Notes.csv" download="Magnolia_Eclair_Notes.csv">다운로드</a>
-          </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">MIDI</span><span class="name">전체 합주 MIDI</span></div>
+          <div class="desc">DAW 불러오기 · 5트랙 분리 · 214 BPM · <span class="size">37.1 KB</span></div>
         </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Full.mid" download="Magnolia_Eclair_Full.mid">다운로드</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">TXT</span><span class="name">ASCII 텍스트 타브</span></div>
+          <div class="desc">리드 &amp; 리듬 6선 텍스트 타브 (94마디 전체 열람) · <span class="size">56.1 KB</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="files/Magnolia_Eclair_Lead_Rhythm_Tab.txt" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn" href="files/Magnolia_Eclair_Lead_Rhythm_Tab.txt" download="Magnolia_Eclair_Lead_Rhythm_Tab.txt">다운로드</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">CSV</span><span class="name">코드 진행 CSV</span></div>
+          <div class="desc">마디/시간별 추정 코드 84개 · <span class="size">2.9 KB</span></div>
+        </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Chords.csv" download="Magnolia_Eclair_Chords.csv">다운로드</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">CSV</span><span class="name">노트 타이밍 CSV</span></div>
+          <div class="desc">전체 파트 노트·프렛·테크닉 데이터 · <span class="size">259.6 KB</span></div>
+        </div>
+        <div class="actions">
+          
+          <a class="btn" href="files/Magnolia_Eclair_Notes.csv" download="Magnolia_Eclair_Notes.csv">다운로드</a>
+        </div>
+      </div>
     </section>
 
     <section>
       <h2>분리된 오디오 스템 (선택) <span>MP3 192 kbps</span></h2>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">MP3</span><span class="name">리드 기타 오디오 스템</span></div>
-            <div class="desc">AI RoFormer로 분리한 Lead Guitar 트랙 · <span class="size">2.5 MB</span></div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">MP3</span><span class="name">리드 기타 오디오 스템</span></div>
+          <div class="desc">AI RoFormer로 분리한 Lead Guitar 트랙 · <span class="size">2.5 MB</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="files/Magnolia_Eclair_Lead_Stem.mp3" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn" href="files/Magnolia_Eclair_Lead_Stem.mp3" download="Magnolia_Eclair_Lead_Stem.mp3">다운로드</a>
+        </div>
+      </div>
+      <div class="item">
+        <div class="meta">
+          <div class="title-row"><span class="badge">MP3</span><span class="name">리듬 기타 오디오 스템</span></div>
+          <div class="desc">AI RoFormer로 분리한 Rhythm Guitar 트랙 · <span class="size">2.5 MB</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="files/Magnolia_Eclair_Rhythm_Stem.mp3" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn" href="files/Magnolia_Eclair_Rhythm_Stem.mp3" download="Magnolia_Eclair_Rhythm_Stem.mp3">다운로드</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="web-player">
+      <h2>
+        웹 타브 플레이어 (설치 없이 바로 재생)
+        <span id="at-status" class="status-pill">악보 로딩 중…</span>
+      </h2>
+
+      <div class="player-controls">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button id="btn-play" class="pbtn play" type="button" disabled>▶ 재생</button>
+            <button id="btn-stop" class="pbtn" type="button">⏹ 정지</button>
+            <span id="at-time" class="time-readout">00:00 / 00:00</span>
           </div>
-          <div class="actions">
-            <a class="btn ghost" href="files/Magnolia_Eclair_Lead_Stem.mp3" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn" href="files/Magnolia_Eclair_Lead_Stem.mp3" download="Magnolia_Eclair_Lead_Stem.mp3">다운로드</a>
+          <span class="ctrl-sep"></span>
+          <div class="ctrl-group" role="group" aria-label="재생 속도">
+            <button class="pbtn" type="button" data-speed="0.5">0.5x</button>
+            <button class="pbtn" type="button" data-speed="0.75">0.75x</button>
+            <button class="pbtn active" type="button" data-speed="1">1.0x</button>
+            <button class="pbtn" type="button" data-speed="1.25">1.25x</button>
+            <span id="at-bpm" class="bpm-readout">214 BPM</span>
+          </div>
+          <span class="ctrl-sep"></span>
+          <div class="ctrl-group">
+            <button id="btn-loop" class="pbtn teal" type="button">🔁 반복</button>
+            <button id="btn-clear-range" class="pbtn" type="button">구간 해제</button>
+            <button id="btn-metro" class="pbtn teal" type="button">메트로놈</button>
+            <button id="btn-countin" class="pbtn teal" type="button">카운트인</button>
           </div>
         </div>
-      
-        <div class="item">
-          <div class="meta">
-            <div class="title-row"><span class="badge">MP3</span><span class="name">리듬 기타 오디오 스템</span></div>
-            <div class="desc">AI RoFormer로 분리한 Rhythm Guitar 트랙 · <span class="size">2.5 MB</span></div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-group" role="group" aria-label="파트 전환">
+            <button class="pbtn active" type="button" data-part="lead">리드 기타 (Lead)</button>
+            <button class="pbtn" type="button" data-part="rhythm">리듬 기타 (Rhythm)</button>
+            <button class="pbtn" type="button" data-part="both">리드 + 리듬</button>
+            <button class="pbtn" type="button" data-part="all">전체 합주 (5트랙)</button>
           </div>
-          <div class="actions">
-            <a class="btn ghost" href="files/Magnolia_Eclair_Rhythm_Stem.mp3" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn" href="files/Magnolia_Eclair_Rhythm_Stem.mp3" download="Magnolia_Eclair_Rhythm_Stem.mp3">다운로드</a>
+          <span class="ctrl-sep"></span>
+          <div class="ctrl-group">
+            <button id="btn-solo" class="pbtn teal" type="button">전체 반주와 같이 듣기</button>
+            <button id="btn-view" class="pbtn" type="button">타브 + 오선보</button>
           </div>
         </div>
+      </div>
+
+      <p class="player-tip">💡 마디 클릭: 해당 위치부터 재생 · 드래그: 구간 반복 선택 · Space: 재생/일시정지 (휴대폰·PC 별도 앱 설치 불필요)</p>
+
+      <div id="at-viewport" class="at-viewport">
+        <div id="alphaTab"></div>
+      </div>
+
+      <div class="stem-compare">
+        <div class="stem-card">
+          <div class="stem-label lead">원곡 분리 스템 · Lead Guitar (실제 연주)</div>
+          <audio controls preload="none" src="files/Magnolia_Eclair_Lead_Stem.mp3"></audio>
+        </div>
+        <div class="stem-card">
+          <div class="stem-label rhythm">원곡 분리 스템 · Rhythm Guitar (실제 연주)</div>
+          <audio controls preload="none" src="files/Magnolia_Eclair_Rhythm_Stem.mp3"></audio>
+        </div>
+      </div>
     </section>
 
     <footer>
       원본 영상: <a href="https://www.youtube.com/watch?v=Dw9eCVRa1oI" target="_blank" rel="noopener">YouTube - 길티기어 Xrd OST - Magnolia Eclair (guitar cover)</a><br>
       ※ v2 개선 사항: 214 BPM 정박 그리드 · FCPE+PESTO 피치 앙상블(94.3%) · 22프렛/카메라 운지 보정 · 가짜 겹침 노트 140→1 · 리듬 파워코드/팜뮤트 복원.<br>
-      세부 뉘앙스(고스트 노트·미세 피킹)는 GP8 파일에서 직접 들으며 취향에 맞게 다듬어 사용하세요.
+      세부 뉘앙스(고스트 노트·미세 피킹)는 GP8 파일에서 직접 들으며 취향에 맞게 다듬어 사용하세요. · 웹 플레이어: alphaTab 1.9.0 + Bravura + Sonivox SoundFont
     </footer>
   </main>
+
+  <script src="player/alphaTab.min.js"></script>
+  <script>
+    (function () {
+      const BASE_BPM = 214;
+      const statusEl = document.getElementById('at-status');
+      const playBtn = document.getElementById('btn-play');
+      const stopBtn = document.getElementById('btn-stop');
+      const timeEl = document.getElementById('at-time');
+      const bpmEl = document.getElementById('at-bpm');
+      const loopBtn = document.getElementById('btn-loop');
+      const clearRangeBtn = document.getElementById('btn-clear-range');
+      const metroBtn = document.getElementById('btn-metro');
+      const countinBtn = document.getElementById('btn-countin');
+      const soloBtn = document.getElementById('btn-solo');
+      const viewBtn = document.getElementById('btn-view');
+      const viewportEl = document.getElementById('at-viewport');
+      const targetEl = document.getElementById('alphaTab');
+      const speedBtns = Array.from(document.querySelectorAll('[data-speed]'));
+      const partBtns = Array.from(document.querySelectorAll('[data-part]'));
+
+      let activeMode = 'lead';
+      let soloOnly = false;
+      let tabOnly = false;
+      let isPlaying = false;
+      let playerReady = false;
+      let soundFontLoaded = false;
+      let lastSecondShown = -1;
+      let loadedTracks = [];
+
+      function setStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.className = 'status-pill' + (kind ? ' ' + kind : '');
+      }
+
+      function fmtTime(ms) {
+        const totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function resolveTracks(mode) {
+        if (!loadedTracks.length) return [];
+        const leadTrack = loadedTracks.find(t => /lead/i.test(t.name)) || loadedTracks[0];
+        const rhythmTrack = loadedTracks.find(t => /rhythm/i.test(t.name)) || loadedTracks[1] || loadedTracks[0];
+        if (mode === 'lead') return [leadTrack];
+        if (mode === 'rhythm') return [rhythmTrack];
+        if (mode === 'both') return leadTrack === rhythmTrack ? [leadTrack] : [leadTrack, rhythmTrack];
+        return loadedTracks.slice();
+      }
+
+      function applyAudioMix() {
+        if (!loadedTracks.length) return;
+        const selected = resolveTracks(activeMode);
+        try {
+          api.changeTrackSolo(loadedTracks, false);
+          if (soloOnly && activeMode !== 'all') {
+            api.changeTrackSolo(selected, true);
+          }
+        } catch (err) {
+          console.warn('Solo mix update failed:', err);
+        }
+        soloBtn.classList.toggle('active', soloOnly);
+        soloBtn.textContent = soloOnly ? '선택 파트만 듣기' : '전체 반주와 같이 듣기';
+      }
+
+      function updateReadyState() {
+        if (playerReady && soundFontLoaded) {
+          playBtn.disabled = false;
+          setStatus('준비 완료 · 재생 가능', 'ready');
+        }
+      }
+
+      if (typeof alphaTab === 'undefined') {
+        setStatus('플레이어 스크립트 로드 실패', 'error');
+        return;
+      }
+
+      const scoreUrl = new URL('files/Magnolia_Eclair_Full.gp', window.location.href).href;
+      const sfUrl = new URL('player/soundfont/sonivox.sf2', window.location.href).href;
+      const fontDir = new URL('player/font/', window.location.href).href;
+      const scriptUrl = new URL('player/alphaTab.min.js', window.location.href).href;
+
+      const api = new alphaTab.AlphaTabApi(targetEl, {
+        core: {
+          file: scoreUrl,
+          fontDirectory: fontDir,
+          scriptFile: scriptUrl,
+          tracks: [0],
+          useWorkers: true
+        },
+        display: {
+          scale: window.innerWidth < 560 ? 0.8 : 0.95,
+          stretchForce: 0.95,
+          staveProfile: alphaTab.StaveProfile.ScoreTab
+        },
+        player: {
+          playerMode: alphaTab.PlayerMode.EnabledSynthesizer,
+          soundFont: sfUrl,
+          scrollElement: viewportEl,
+          scrollMode: alphaTab.ScrollMode.Continuous,
+          scrollOffsetY: -40,
+          enableCursor: true,
+          enableAnimatedBeatCursor: true,
+          enableElementHighlighting: true
+        }
+      });
+
+      api.scoreLoaded.on(score => {
+        loadedTracks = Array.from(score.tracks || []);
+        const selected = resolveTracks(activeMode);
+        if (selected.length) {
+          api.renderTracks(selected);
+        }
+        applyAudioMix();
+        if (!soundFontLoaded) {
+          setStatus('악보 로드 완료 · 음원 준비 중…');
+        }
+      });
+
+      api.soundFontLoad.on(e => {
+        if (e && e.total > 0) {
+          const pct = Math.min(100, Math.floor((e.loaded / e.total) * 100));
+          setStatus('음원 로딩 중… ' + pct + '%');
+        }
+      });
+
+      api.soundFontLoaded.on(() => {
+        soundFontLoaded = true;
+        updateReadyState();
+      });
+
+      api.playerReady.on(() => {
+        playerReady = true;
+        updateReadyState();
+      });
+
+      api.playerStateChanged.on(e => {
+        isPlaying = (e && e.state === 1);
+        playBtn.textContent = isPlaying ? '⏸ 일시정지' : '▶ 재생';
+      });
+
+      api.playerPositionChanged.on(e => {
+        const sec = Math.floor((e.currentTime || 0) / 1000);
+        if (sec !== lastSecondShown) {
+          lastSecondShown = sec;
+          timeEl.textContent = fmtTime(e.currentTime) + ' / ' + fmtTime(e.endTime);
+        }
+      });
+
+      api.error.on(err => {
+        console.error('alphaTab error:', err);
+        setStatus('플레이어 오류: ' + (err && err.message ? err.message : '콘솔 확인'), 'error');
+      });
+
+      playBtn.addEventListener('click', () => api.playPause());
+      stopBtn.addEventListener('click', () => {
+        api.stop();
+        lastSecondShown = -1;
+        timeEl.textContent = '00:00 / ' + (timeEl.textContent.split(' / ')[1] || '00:00');
+      });
+
+      speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spd = parseFloat(btn.dataset.speed || '1');
+          api.playbackSpeed = spd;
+          speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+          bpmEl.textContent = Math.round(BASE_BPM * spd) + ' BPM';
+        });
+      });
+
+      loopBtn.addEventListener('click', () => {
+        api.isLooping = !api.isLooping;
+        loopBtn.classList.toggle('active', api.isLooping);
+      });
+
+      clearRangeBtn.addEventListener('click', () => {
+        api.playbackRange = null;
+        if (typeof api.clearPlaybackRangeHighlight === 'function') {
+          api.clearPlaybackRangeHighlight();
+        }
+      });
+
+      metroBtn.addEventListener('click', () => {
+        const on = api.metronomeVolume > 0;
+        api.metronomeVolume = on ? 0 : 0.7;
+        metroBtn.classList.toggle('active', !on);
+      });
+
+      countinBtn.addEventListener('click', () => {
+        const on = api.countInVolume > 0;
+        api.countInVolume = on ? 0 : 0.7;
+        countinBtn.classList.toggle('active', !on);
+      });
+
+      partBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.part || 'lead';
+          partBtns.forEach(b => b.classList.toggle('active', b === btn));
+          const selected = resolveTracks(activeMode);
+          if (selected.length) {
+            api.renderTracks(selected);
+          }
+          applyAudioMix();
+        });
+      });
+
+      soloBtn.addEventListener('click', () => {
+        soloOnly = !soloOnly;
+        applyAudioMix();
+      });
+
+      viewBtn.addEventListener('click', () => {
+        tabOnly = !tabOnly;
+        api.settings.display.staveProfile = tabOnly
+          ? alphaTab.StaveProfile.Tab
+          : alphaTab.StaveProfile.ScoreTab;
+        api.updateSettings();
+        api.render();
+        viewBtn.classList.toggle('active', tabOnly);
+        viewBtn.textContent = tabOnly ? '타브만' : '타브 + 오선보';
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.code !== 'Space') return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'AUDIO' || tag === 'A') return;
+        if (playBtn.disabled) return;
+        e.preventDefault();
+        api.playPause();
+      });
+    })();
+  </script>
 </body>
 </html>
